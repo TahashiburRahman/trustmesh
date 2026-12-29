@@ -4,11 +4,11 @@ Updated: 2026-12-29
 
 ## Phase and milestone
 
-Phase: second development iteration. Milestone: independent review findings addressed where selected; implementation, tests, UI build, and protected-agent example verified locally.
+Phase: first public release preparation. Milestone: backend foundation, operator dashboard, and GitHub Pages workflow are ready for the v0.1.0 release.
 
 ## Review status
 
-GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna were listed. No ADA consultation is claimed. `GPT_ADA_REVIEW.md` records the independent review. `gh` authentication is available for `TahashiburRahman`, but `TahashiburRahman/trustmesh` does not exist and no local Git remote was present. Local verified work is committed; no GitHub push was possible without the requested existing repository.
+GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna were listed. No ADA consultation is claimed. `GPT_ADA_REVIEW.md` records the independent review. The public repository is `https://github.com/TahashiburRahman/trustmesh`. GitHub Pages is configured to deploy the dashboard through Actions; the first deployment is pending this release push.
 
 ## Implemented
 
@@ -19,7 +19,7 @@ GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna wer
 - Alembic schema revisions, tested clean upgrade/downgrade and adoption of the complete legacy `create_all` schema without dropping its agent rows.
 - Deterministic exact-match policy, deny > approval > allow, expiry/revocation, unsupported operation denial, and commit-audit-before-execute behavior.
 - Same-agent gateway/lifecycle/auth serialization within one process; DB readiness endpoint.
-- Synthetic protected-agent example, React/Vite live dashboard, review and improvement plan, updated architecture/security/API documentation.
+- Synthetic protected-agent example, responsive React/Vite operator dashboard, GitHub Pages workflow, review and improvement plan, updated architecture/security/API documentation.
 
 ## Known limitations
 
@@ -29,7 +29,7 @@ GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna wer
 - Operator auth is a shared bearer secret; policy mutations are not separately audited.
 - Audit rows are mutable by the DB owner; tool execution outcomes/idempotency are not recorded.
 - PostgreSQL migrations/runtime are unverified; no real tool/framework adapter, external immutable audit sink, CI workflow, or production deployment.
-- No existing GitHub repository was found for the authenticated account, so nothing was pushed.
+- GitHub Pages hosts the dashboard only; FastAPI must be hosted separately and allow the Pages origin with `TRUSTMESH_CORS_ORIGINS`.
 
 ## Tests and checks executed
 
@@ -42,4 +42,4 @@ GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna wer
 
 ## Next exact task
 
-Choose/confirm the intended GitHub repository owner/name and add that verified remote. Then test these migrations against PostgreSQL, including the credential-version schema and legacy adoption behavior, before considering a multi-worker deployment.
+Configure and host the FastAPI service, then set `TRUSTMESH_API_BASE_URL` if a default dashboard endpoint is desired and add `https://tahashiburrahman.github.io` to the API CORS allowlist. Test these migrations against PostgreSQL, including credential-version schema and legacy adoption behavior, before considering a multi-worker deployment.

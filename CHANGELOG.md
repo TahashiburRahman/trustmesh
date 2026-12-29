@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.0 - 2026-12-29
+
+- Shipped the first operator dashboard with explicit API connection setup, in-memory operator authentication, agent lifecycle controls, permission management, and searchable decision history.
+- Added a responsive dark layout with clear disconnected, empty, error, and live-data states.
+- Added a GitHub Actions workflow to build and publish the dashboard to GitHub Pages at `/trustmesh/`.
+- Documented the static-hosting boundary, API CORS setup, and safe runtime operator-token handling.
+
 ## Unreleased
 
 - Added the initial TRUSTMESH backend foundation for agent identity, authorization, protected synthetic execution, and decision auditing.

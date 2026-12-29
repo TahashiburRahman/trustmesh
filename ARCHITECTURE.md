@@ -15,6 +15,8 @@ Agent with Ed25519 key
 
 The dashboard is a small React/Vite operator interface backed by the API. MCP/A2A adapters, external tool connectors, distributed deployment, and cryptographic audit integrity are not implemented.
 
+The dashboard is a static client and can be hosted on GitHub Pages. Pages does not run the FastAPI service: operators must supply a separately hosted API URL, and that API must allow the exact Pages origin through its CORS configuration. The operator token is entered at runtime and kept in browser page memory; it must not be embedded in the dashboard build.
+
 ## Trust boundaries
 
 - The agent controls its private key and all request fields; neither declared capabilities nor names grant access.

@@ -1,6 +1,8 @@
 # TRUSTMESH
 
-TRUSTMESH is an open source identity, authorization, and security gateway foundation for autonomous AI agents. This repository is in its second development iteration. The backend enforcement path is the product; the interface and deployment experience are intentionally small.
+TRUSTMESH is an open source identity, authorization, and security gateway foundation for autonomous AI agents. The v0.1.0 first release includes the backend foundation and a dark operator dashboard focused on agent lifecycle, exact permission rules, and audit review. The interface is an operator client; the backend remains the enforcement boundary.
+
+**Dashboard URL:** [tahashiburrahman.github.io/trustmesh](https://tahashiburrahman.github.io/trustmesh/). GitHub Pages hosts the static dashboard only. Host the FastAPI service separately and configure the dashboard's API URL and CORS allowlist as described below.
 
 ## Implemented foundation
 
@@ -31,7 +33,9 @@ python -m uvicorn trustmesh.api:app --reload
 
 The API runs at `http://127.0.0.1:8000`; OpenAPI docs are at `/docs`. Run `alembic upgrade head` before starting the API; readiness fails until the schema exists. Both `TRUSTMESH_ADMIN_TOKEN` and `TRUSTMESH_SIGNING_KEY` need at least 32 bytes. Set separate high-entropy secrets. `/health` checks process liveness; `/health/ready` checks database connectivity and schema availability.
 
-Run the dashboard in another terminal with `cd apps/dashboard`, `npm install`, and `npm run dev`. It defaults to the local API at port 8000. The operator token remains in page memory and is not saved to browser storage. Configure a different API URL with `VITE_TRUSTMESH_API`; configure browser origins with comma-separated exact values in `TRUSTMESH_CORS_ORIGINS`.
+Run the dashboard in another terminal with `cd apps/dashboard`, `npm install`, and `npm run dev`. In local development it defaults to the API at `http://127.0.0.1:8000`. On the hosted dashboard, enter the separately hosted API URL and operator token in the connection form. The token remains in page memory and is not saved to browser storage. Configure the build-time API URL with the GitHub Actions repository variable `TRUSTMESH_API_BASE_URL` (optional; without it, the operator enters the URL in the page). Allow the exact browser origin `https://tahashiburrahman.github.io` in the API's comma-separated `TRUSTMESH_CORS_ORIGINS` setting. Never put the operator token in a Vite variable or dashboard build.
+
+The dashboard deploys from `.github/workflows/pages.yml` on pushes to `main`. In the repository's **Settings → Pages**, select **GitHub Actions** as the build and deployment source. The workflow builds Vite with the `/trustmesh/` project base path and publishes `apps/dashboard/dist`.
 
 ## Protected agent example
 
@@ -66,6 +70,7 @@ npm --prefix apps/dashboard run build
 - [API specification](API_SPECIFICATION.md)
 - [Roadmap](ROADMAP.md)
 - [Security reporting](SECURITY.md)
+- [Project state](PROJECT_STATE.md)
 
 ## License
 

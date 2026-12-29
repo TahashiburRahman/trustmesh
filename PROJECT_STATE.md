@@ -4,11 +4,11 @@ Updated: 2026-12-29
 
 ## Phase and milestone
 
-Phase: first public release preparation. Milestone: backend foundation, operator dashboard, and GitHub Pages workflow are ready for the v0.1.0 release.
+Phase: first public release. Milestone: backend foundation and operator dashboard are published; GitHub Pages deployment completed successfully.
 
 ## Review status
 
-GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna were listed. No ADA consultation is claimed. `GPT_ADA_REVIEW.md` records the independent review. The public repository is `https://github.com/TahashiburRahman/trustmesh`. GitHub Pages is configured to deploy the dashboard through Actions; the first deployment is pending this release push.
+GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna were listed. No ADA consultation is claimed. `GPT_ADA_REVIEW.md` records the independent review. The public repository is `https://github.com/TahashiburRahman/trustmesh`. GitHub Pages deployed successfully at `https://tahashiburrahman.github.io/trustmesh/` from commit `b7ce114`. The existing published release is tagged `v.0.1.0` (with a period after `v`); it was left unchanged.
 
 ## Implemented
 
@@ -28,7 +28,7 @@ GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna wer
 - Locks/challenge state are process-local; multiple workers/replicas are unsupported. Registration/challenge rate limiting is not implemented.
 - Operator auth is a shared bearer secret; policy mutations are not separately audited.
 - Audit rows are mutable by the DB owner; tool execution outcomes/idempotency are not recorded.
-- PostgreSQL migrations/runtime are unverified; no real tool/framework adapter, external immutable audit sink, CI workflow, or production deployment.
+- PostgreSQL migrations/runtime are unverified; no real tool/framework adapter, external immutable audit sink, backend CI workflow, or production API deployment.
 - GitHub Pages hosts the dashboard only; FastAPI must be hosted separately and allow the Pages origin with `TRUSTMESH_CORS_ORIGINS`.
 
 ## Tests and checks executed
@@ -40,6 +40,12 @@ GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna wer
 - `npm --prefix apps/dashboard run build` — passed.
 - Started Uvicorn against a dedicated local SQLite DB and ran `python -m examples.protected_agent` — agent registered, activated, granted, authenticated, executed the synthetic read, and retrieved its audit event.
 
+## Pages deployment verification
+
+- GitHub Actions run `52517176949` passed its Pages build and deploy jobs.
+- `https://tahashiburrahman.github.io/trustmesh/` returned HTTP 200 and referenced the `/trustmesh/assets/...` project paths.
+- GitHub Pages is public and uses Actions as its deployment source.
+
 ## Next exact task
 
-Configure and host the FastAPI service, then set `TRUSTMESH_API_BASE_URL` if a default dashboard endpoint is desired and add `https://tahashiburrahman.github.io` to the API CORS allowlist. Test these migrations against PostgreSQL, including credential-version schema and legacy adoption behavior, before considering a multi-worker deployment.
+Configure and host the FastAPI service, then set `TRUSTMESH_API_BASE_URL` if a default dashboard endpoint is desired and add `https://tahashiburrahman.github.io` to the API CORS allowlist. Correct the existing release tag spelling if desired; no release was overwritten. Test these migrations against PostgreSQL, including credential-version schema and legacy adoption behavior, before considering a multi-worker deployment.

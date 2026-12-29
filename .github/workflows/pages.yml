@@ -1,4 +1,4 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíã^S¢Ö¥¢ëiºÙbë5name: Publish TRUSTMESH dashboard
+name: Publish TRUSTMESH dashboard
 
 on:
   push:
@@ -18,7 +18,28 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
-     Û^m¢G§²ÚîÆ­yÖironment:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/dashboard/package-lock.json
+      - name: Install dependencies
+        working-directory: apps/dashboard
+        run: npm ci
+      - name: Build dashboard
+        working-directory: apps/dashboard
+        env:
+          VITE_TRUSTMESH_API: ${{ vars.TRUSTMESH_API_BASE_URL }}
+          GITHUB_ACTIONS: true
+        run: npm run build
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/dashboard/dist
+
+  deploy:
+    environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest

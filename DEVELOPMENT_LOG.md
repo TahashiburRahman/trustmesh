@@ -5,9 +5,9 @@
 - Reworked the operator dashboard around explicit API connection, in-memory operator authentication, agent lifecycle, exact permission rules, and searchable audit decisions; added responsive layouts and connected/disconnected/error/empty states.
 - Added URL validation that rejects embedded credentials and requires HTTPS when the dashboard is hosted over HTTPS. Removed the external font dependency.
 - Added the GitHub Actions Pages workflow and configured the project site to deploy from `main` with the `/trustmesh/` base path.
-- Validation: `python -m pytest -q` — 19 passed, one Starlette/httpx deprecation warning; dashboard `npm run build` passed; GitHub Actions run 52517176949 passed build and deploy; the deployed site returned HTTP 200.
+- Validation: `python -m pytest -q` — 19 passed, one Starlette/httpx deprecation warning; dashboard `npm run build` passed; GitHub Actions runs 52517176949 and 52518392264 passed build and deploy; the deployed site returned HTTP 200.
 - The Pages site serves the static dashboard only. A separately hosted HTTPS API and CORS allowlist are still needed for live agent data.
-- The already published release tag is `v.0.1.0` (extra period); it was preserved.
+- Published the correctly spelled `v0.1.0` release after detecting the pre-existing `v.0.1.0` tag typo; preserved the earlier release without changing it.
 
 ## 2026-12-29 — Initial local foundation
 

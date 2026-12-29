@@ -4,6 +4,8 @@ TRUSTMESH is an open source identity, authorization, and security gateway founda
 
 **Dashboard URL:** [tahashiburrahman.github.io/trustmesh](https://tahashiburrahman.github.io/trustmesh/). GitHub Pages hosts the static dashboard only. Host the FastAPI service separately and configure the dashboard's API URL and CORS allowlist as described below.
 
+**Release:** [TRUSTMESH v0.1.0](https://github.com/TahashiburRahman/trustmesh/releases/tag/v0.1.0).
+
 ## Implemented foundation
 
 - Pending agent registration with an Ed25519 public key and operator-controlled activation.

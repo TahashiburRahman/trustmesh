@@ -8,7 +8,7 @@ Phase: first public release. Milestone: backend foundation and operator dashboar
 
 ## Review status
 
-GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna were listed. No ADA consultation is claimed. `GPT_ADA_REVIEW.md` records the independent review. The public repository is `https://github.com/TahashiburRahman/trustmesh`. GitHub Pages deployed successfully at `https://tahashiburrahman.github.io/trustmesh/` from commit `b7ce114`. The existing published release is tagged `v.0.1.0` (with a period after `v`); it was left unchanged.
+GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna were listed. No ADA consultation is claimed. `GPT_ADA_REVIEW.md` records the independent review. The public repository is `https://github.com/TahashiburRahman/trustmesh`. GitHub Pages deployed successfully at `https://tahashiburrahman.github.io/trustmesh/` from commit `6c2c07c`. The correctly spelled release `v0.1.0` is published. The pre-existing `v.0.1.0` release (extra period after `v`) was preserved.
 
 ## Implemented
 
@@ -42,10 +42,10 @@ GPT ADA was unavailable in the environment; only GPT-6 Luna and GPT-5.6 Luna wer
 
 ## Pages deployment verification
 
-- GitHub Actions run `52517176949` passed its Pages build and deploy jobs.
+- GitHub Actions runs `52517176949` and `52518392264` passed their Pages build and deploy jobs. The latter verified the restored workflow on commit `6c2c07c`.
 - `https://tahashiburrahman.github.io/trustmesh/` returned HTTP 200 and referenced the `/trustmesh/assets/...` project paths.
 - GitHub Pages is public and uses Actions as its deployment source.
 
 ## Next exact task
 
-Configure and host the FastAPI service, then set `TRUSTMESH_API_BASE_URL` if a default dashboard endpoint is desired and add `https://tahashiburrahman.github.io` to the API CORS allowlist. Correct the existing release tag spelling if desired; no release was overwritten. Test these migrations against PostgreSQL, including credential-version schema and legacy adoption behavior, before considering a multi-worker deployment.
+Configure and host the FastAPI service, then set `TRUSTMESH_API_BASE_URL` if a default dashboard endpoint is desired and add `https://tahashiburrahman.github.io` to the API CORS allowlist. The correctly spelled `v0.1.0` release is published; the pre-existing `v.0.1.0` release with an extra period was preserved. Test these migrations against PostgreSQL, including credential-version schema and legacy adoption behavior, before considering a multi-worker deployment.
